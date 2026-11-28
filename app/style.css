@@ -126,7 +126,7 @@ body {
   cursor: pointer;
 }
 .chip:hover { border-color: var(--red); }
-.chip.active { background: var(--red); border-color: var(--red); color: #fff; }
+.chip.active { background: var(--red); border-color: var(--red); color: #fff; font-weight: 700; text-decoration: underline; }
 
 .summary { margin: 4px 0 14px; font-size: 14px; color: var(--muted); font-weight: 600; }
 

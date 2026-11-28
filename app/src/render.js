@@ -55,6 +55,6 @@ export function renderGrid(grid, deals) {
 export function renderChips(wrap, categories, active) {
   const all = ["All", ...categories];
   wrap.innerHTML = all
-    .map((c) => `<button type="button" class="chip${c === active ? " active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`)
+    .map((c) => `<button type="button" class="chip${c === active ? " active" : ""}" data-cat="${esc(c)}" aria-pressed="${c === active}">${esc(c)}</button>`)
     .join("");
 }

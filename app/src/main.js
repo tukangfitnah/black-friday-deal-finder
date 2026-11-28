@@ -45,7 +45,9 @@ function applyFilters() {
 function render() {
   const list = applyFilters();
   renderGrid($("grid"), list);
+  const focusedCat = document.activeElement?.dataset?.cat ?? null;
   renderChips($("chips"), CATEGORIES, state.category);
+  if (focusedCat) document.querySelector(`#chips [data-cat="${focusedCat}"]`)?.focus();
   const totalSaved = list.reduce((s, d) => s + saved(d), 0);
   $("summary").textContent =
     `Showing ${list.length} of ${DEALS.length} deals · ${money(totalSaved)} total savings on this page`;
