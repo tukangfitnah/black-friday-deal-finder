@@ -1,0 +1,249 @@
+/* Deal Scout — Black Friday 2026. Warm paper background, dark ink, one red
+   accent for sale prices. No web fonts, no images, no network: everything the
+   page shows is its own files. */
+
+:root {
+  --paper: #faf6ef;
+  --ink: #1c1a17;
+  --muted: #6f6a61;
+  --card: #ffffff;
+  --line: #e5ddd0;
+  --red: #b42318;
+  --red-soft: #fdecea;
+  --green: #0b7a3e;
+  --green-soft: #e3f4e8;
+  --blue: #1d4ed8;
+  --blue-soft: #e3ebfd;
+  --amber: #92400e;
+  --amber-soft: #fdf0d5;
+  --gray: #5b6470;
+  --gray-soft: #eceff1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+.masthead {
+  background: #171310;
+  color: #f7f2e9;
+  padding: 34px 0 26px;
+  border-bottom: 5px solid var(--red);
+}
+
+.kicker {
+  margin: 0 0 6px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: #e8b64c;
+  font-weight: 700;
+}
+
+.masthead h1 {
+  margin: 0 0 8px;
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.tagline { margin: 0 0 10px; max-width: 640px; font-size: 17px; color: #d8d0c2; }
+.stats { margin: 0; font-size: 14px; color: #b8ae9c; }
+.stats strong { color: #fff; }
+
+.controls {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 20px 0 12px;
+  box-shadow: 0 1px 3px rgba(28, 26, 23, .06);
+}
+
+#search {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 1.5px solid #cfc6b8;
+  border-radius: 10px;
+  background: #fffdf8;
+  color: var(--ink);
+}
+
+#search:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+
+.selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  align-items: end;
+}
+
+.selects label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.selects select {
+  display: block;
+  margin-top: 4px;
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1.5px solid #cfc6b8;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  max-width: 190px;
+}
+
+#reset {
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1.5px solid #cfc6b8;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+#reset:hover { border-color: var(--red); color: var(--red); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+.chip {
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1.5px solid #d8cfc0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--red); }
+.chip.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+.summary { margin: 4px 0 14px; font-size: 14px; color: var(--muted); font-weight: 600; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 3px rgba(28, 26, 23, .05);
+}
+
+.card-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+
+.store {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: #fff;
+  background: #444;
+}
+.store-amazon { background: #c45500; }
+.store-best-buy { background: #003da5; }
+.store-target { background: #cc0000; }
+.store-walmart { background: #0071ce; }
+
+.cat { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+.pill {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.v-new-low { background: var(--green-soft); color: var(--green); }
+.v-strong { background: var(--blue-soft); color: var(--blue); }
+.v-good { background: var(--amber-soft); color: var(--amber); }
+.v-fair { background: var(--gray-soft); color: var(--gray); }
+
+.deal-title { margin: 0 0 10px; font-size: 17px; line-height: 1.3; }
+
+.price-row { display: flex; align-items: baseline; gap: 10px; }
+.sale { font-size: 28px; font-weight: 800; color: var(--red); letter-spacing: -0.01em; }
+.was { font-size: 15px; color: var(--muted); text-decoration: line-through; }
+.off {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--red);
+  background: var(--red-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.save-line { margin: 2px 0 8px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.evidence { margin: 0 0 6px; font-size: 14px; color: #3d3831; }
+.deal-note { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-style: italic; }
+.also { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+.also-link { color: var(--blue); }
+
+.cta {
+  display: block;
+  text-align: center;
+  margin-top: auto;
+  padding: 11px;
+  border-radius: 10px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+}
+.cta:hover { background: #8f1b12; }
+
+.meta { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.empty {
+  grid-column: 1 / -1;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.method {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin: 26px 0;
+}
+.method h2 { margin: 0 0 8px; font-size: 20px; }
+.method h3 { margin: 18px 0 8px; font-size: 15px; }
+.method p { margin: 0 0 10px; font-size: 14px; color: #3d3831; }
+.method ul { margin: 0 0 10px; padding-left: 18px; font-size: 14px; color: #3d3831; }
+.method li { margin-bottom: 6px; }
+.method .fine { color: var(--muted); font-size: 13px; }
+
+footer { padding: 0 0 30px; color: var(--muted); font-size: 13px; text-align: center; }
+
+@media (max-width: 640px) {
+  .masthead h1 { font-size: 34px; }
+  .tagline { font-size: 15px; }
+  .selects select { max-width: 100%; }
+  .selects label { flex: 1 1 45%; }
+  .grid { grid-template-columns: 1fr; }
+}
